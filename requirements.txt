@@ -1,0 +1,9 @@
+chemparse>=0.3
+joblib>=1.4
+matplotlib>=3.8
+mendeleev>=0.19
+numpy>=1.26
+openpyxl>=3.1
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1

@@ -3,15 +3,35 @@ Thermoelectric materials have received much attention for energy harvesting devi
 
 Reference: https://doi.org/10.1038/s41524-022-00897-2
 
-# Run
-This repository provides an implementation of transfer learning based on System-Identified Material Representation (SIMD). By executing ``exec.py``, you can train and evaluate the ``XGBoost regressor`` with SIMD to predict ZTs of thermoelectric materials from unexplored material groups.
+## Reproduce the paper experiments
 
-# Datasets
-To reproduce the extrapolation results of SIMD, we should prepare the following two datasets of thermoelectric materials.
-- **Starry dataset:** It is a large materials dataset containing thermoelectric materials. Since it was collected by text mining, data pre-processing should be conducted to remove invalid data (reference: https://www.starrydata2.org).
-- **ESTM dataset:** It is a refined thermoelectric materials dataset for machine learning. ESTM dataset contains 5,205 experimental observations of thermoelectric materials and their properties (reference: https://doi.org/10.1038/s41524-022-00897-2).
+Install the dependencies and run the consolidated experiment driver:
 
-# Notes
-- This repository contains only a subset of the source Starry dataset due to the dataset license. Please visit [Starrydata](https://www.starrydata2.org) to download the full data of the source Starry dataset.
-- The full data of the ESTM dataset is provided in the ``dataset folder`` of this repository.
-- The ``results folder`` provides the extrapolation results on the full data of the Starry and ESTM dataset. You can check the extrapolation results reported in the paper.
+1. `pip install -r requirements.txt`
+2. `python reproduce.py --quick` for a reduced end-to-end smoke test.
+3. `python reproduce.py` for the paper-scale ESTM grid.
+4. Add `--source path/to/starry.xlsx` to enable `XGBd`, `SXGBd`, `FCNNd`, and `FCNNf` transfer-learning experiments.
+
+The driver writes numerical tables, out-of-fold predictions, screening confusion metrics, virtual-dopant predictions, K-sensitivity data, PCA coordinates, and PNG figures under `results/reproduction`.
+
+Run one part at a time with `--experiment interpolation`, `extrapolation`, `virtual-doping`, `k-sensitivity`, or `chemical-space`.
+
+The XGBoost depth and estimator count are taken from the original `exec.py`. Hyperparameters not disclosed in the supplied paper are explicit baselines in `reproduce.py` and can be changed centrally in `models()`. The supplied repository contains only a 100-row Starry example rather than the 215,683-row source dataset used in the paper; `dataset/example_src_dataset.xlsx` is therefore suitable only for a transfer-learning smoke test, not exact Table 3 reproduction.
+
+## Original focused experiment
+
+`exec.py` remains the original focused implementation of Section 2.4.1 and can be used as a reference. `reproduce.py` is the recommended entry point for all experiments.
+
+## Datasets
+
+- **ESTM dataset:** `dataset/estm.xlsx` contains 5,205 observations of 880 unique materials and five thermoelectric properties.
+- **Starry dataset:** The full source is required for exact transfer learning and was not redistributed with this repository. The included `example_src_dataset.xlsx` demonstrates the accepted format.
+
+## Generated analyses
+
+- Table 2-style interpolation for Ridge, KNN, SVR, GPR, FCNN, and XGB.
+- Three-fold material-group extrapolation (Table 3).
+- ZT screening at the three paper thresholds and temperature ranges (Figures 4–5).
+- Bi0.5Sb1.5Te3 virtual dopant exploration, including Ag and Ti curves (Figure 6).
+- SIMD nearest-cluster/data-size sensitivity (Figure 7).
+- Sparse-encoding PCA chemical-space visualization (Figure 8).
