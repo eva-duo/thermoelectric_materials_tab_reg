@@ -1,0 +1,38 @@
+{
+  "experiment": "Expe_3",
+  "task": "High-throughput high-ZT screening",
+  "source_predictions": "/root/autodl-tmp/SIMD/results/expe_2_starry_paper_style/oof_predictions.csv",
+  "data": "/root/autodl-tmp/SIMD/dataset/estm.xlsx",
+  "methods": [
+    "SXGBd paper-code-style",
+    "XGB ESTM only",
+    "XGBd Starry merged"
+  ],
+  "threshold_tasks": [
+    [
+      "ZT >= 1.5",
+      1.5,
+      null,
+      null
+    ],
+    [
+      "290 <= T <= 310, ZT >= 0.5",
+      0.5,
+      290.0,
+      310.0
+    ],
+    [
+      "300 <= T <= 600, ZT >= 0.8",
+      0.8,
+      300.0,
+      600.0
+    ],
+    [
+      "T >= 600, ZT >= 1.5",
+      1.5,
+      600.0,
+      null
+    ]
+  ],
+  "metric_note": "Fold metrics report arithmetic mean and population standard deviation across three outer folds; pooled metrics combine all OOF predictions."
+}

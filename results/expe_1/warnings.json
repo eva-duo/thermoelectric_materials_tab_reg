@@ -1,0 +1,51 @@
+[
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "FCNN",
+    "fold": 0,
+    "category": "ConvergenceWarning",
+    "message": "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+  },
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "fold": 0,
+    "category": "DeprecationWarning",
+    "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
+  },
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "fold": 0,
+    "category": "DeprecationWarning",
+    "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
+  },
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "fold": 0,
+    "category": "DeprecationWarning",
+    "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
+  },
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "fold": 0,
+    "category": "DeprecationWarning",
+    "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
+  },
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "fold": 0,
+    "category": "DeprecationWarning",
+    "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
+  },
+  {
+    "target": "seebeck_coefficient(\u03bcV/K)",
+    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "fold": 0,
+    "category": "DeprecationWarning",
+    "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
+  }
+]

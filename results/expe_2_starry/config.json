@@ -1,0 +1,17 @@
+{
+  "experiment": "expe_2_starry",
+  "data": "/root/autodl-tmp/SIMD/dataset/estm.xlsx",
+  "source": "/root/autodl-tmp/SIMD/results/expe_2_starry_prepared/starry_zt_clean.csv",
+  "source_points_before_max_zt": 284532,
+  "source_points_after_max_zt": 284384,
+  "source_max_zt": 5.0,
+  "source_filter_note": "Conservative outlier cutoff, not verified as paper preprocessing.",
+  "split": "ESTM family holdout; source excludes held-out family, canonical composition and nonempty DOI",
+  "seed": 0,
+  "folds": 3,
+  "simd_k": 1,
+  "simd": "family-cross-fitted 101 system regression coefficients + 16 temperature-bin ZT statistics; squared-distance anchors; XGBoost squared error",
+  "simd_warning": "SIMD-inspired adaptation; cross-fitting and source disjointness differ from official implementation.",
+  "tabpfn": "ESTM-only; four ensemble members; full Starry context not used due to resource limits",
+  "snapshot_warning": "current Starry export not verified identical to the 2022 cleaned source"
+}

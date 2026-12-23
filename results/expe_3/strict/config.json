@@ -1,0 +1,48 @@
+{
+  "experiment": "Expe_3",
+  "task": "High-throughput high-ZT screening from Experiment 2 regression OOF predictions",
+  "protocol": "strict",
+  "source_predictions": "/root/autodl-tmp/SIMD/results/expe_2_starry/oof_predictions.csv",
+  "data": "/root/autodl-tmp/SIMD/dataset/estm.xlsx",
+  "methods": [
+    "FCNN",
+    "GPR",
+    "KNN",
+    "Ridge Regression",
+    "SIMD-XGBoost + Starry (cross-fitted)",
+    "SVR",
+    "TabPFN 3.5 (ESTM only, 4 members)",
+    "XGBoost",
+    "XGBoost + Starry"
+  ],
+  "threshold_tasks": [
+    [
+      "ZT >= 1.5",
+      1.5,
+      null,
+      null
+    ],
+    [
+      "290 <= T <= 310, ZT >= 0.5",
+      0.5,
+      290.0,
+      310.0
+    ],
+    [
+      "300 <= T <= 600, ZT >= 0.8",
+      0.8,
+      300.0,
+      600.0
+    ],
+    [
+      "T >= 600, ZT >= 1.5",
+      1.5,
+      600.0,
+      null
+    ]
+  ],
+  "precision_at_k": 100,
+  "calibration_note": "Fixed task thresholds are applied directly to Experiment 2 OOF ZT predictions; no classifier is retrained.",
+  "ranking_note": "PR-AUC and ROC-AUC use continuous predicted_ZT scores.",
+  "metric_note": "Fold metrics use outer-fold OOF predictions; pooled metrics combine OOF rows without refitting."
+}

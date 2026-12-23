@@ -1,0 +1,16 @@
+{
+  "experiment": "Expe_2 TabPFN context ablations",
+  "protocol": "strict",
+  "fold_rule": "same as expe_2_starry strict family holdout",
+  "source_points": 284384,
+  "source_limits": [
+    1000,
+    2000,
+    4000
+  ],
+  "estm_context_limit": 3564,
+  "retrieval": "Nearest Starry source rows to any test input in standardized 101-D feature space; no target labels",
+  "simd": "cross-fitted target descriptors",
+  "weights": "/root/autodl-tmp/SIMD/models/tabpfn_3_5/tabpfn-v3.5-20260909.safetensors",
+  "ensemble_size": 4
+}

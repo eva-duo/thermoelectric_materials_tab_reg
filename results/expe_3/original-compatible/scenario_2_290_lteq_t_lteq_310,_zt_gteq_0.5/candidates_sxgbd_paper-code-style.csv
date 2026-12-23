@@ -1,0 +1,24 @@
+method,fold,row_id,family,actual_ZT,predicted_ZT,formula,temperature,system,reference,task,actual_label,predicted_label,outcome
+SXGBd paper-code-style,1,4569,Sb2Te3,0.8043513421621621,0.9876569509506226,Bi0.48Sb1.52Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsami.1c05525,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,1,3244,Sb2Te3,1.05,0.8839077353477478,Er0.03(Bi0.23Sb0.77)1.97Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,1,3175,Sb2Te3,0.9766825159322035,0.8733828067779541,(Bi0.23Sb0.77)2Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,1,3239,Sb2Te3,1.1329912361623615,0.7898326516151428,Er0.02(Bi0.23Sb0.77)1.98Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,1,3234,Sb2Te3,1.1675872386637587,0.788367748260498,Er0.01(Bi0.23Sb0.77)1.99Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,3907,Ag2Se1,0.793,0.6747078895568848,Ag2Se1.06,309.0,Ag2Se1,https://doi.org/10.1021/acsami.1c18483,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,1,1031,S1Sn1,0.6855,0.6487699151039124,SnS0.91Se0.09,300.0,S1Sn1,10.1126/science.aax5123,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,2546,Ag2Se1,0.6489856708860761,0.6121127605438232,Ag2.0Se0.9Te0.1,300.0,Ag2Se1,https://doi.org/10.1021/acs.inorgchem.1c01563,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,2539,Ag2Se1,0.58063630504,0.6020172834396362,Ag2.0Se0.8Te0.2,300.0,Ag2Se1,https://doi.org/10.1021/acs.inorgchem.1c01563,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,4604,Ag2Se1,0.8260280592014155,0.5997445583343506,Ag2Se,297.0,Ag2Se1,https://doi.org/10.1021/acsami.1c08410,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,2,4961,Ag8Se6Si1,0.6920869240350949,0.575722873210907,Ag8SiSe6,298.0,Ag8Se6Si1,https://doi.org/10.1021/acsami.0c15877,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,2,4971,Ag8Se6Si1,0.682589543474245,0.575722873210907,Ag8SiSe6,298.0,Ag8Se6Si1,https://doi.org/10.1021/acsami.0c15877,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,2,4966,Ag8Se6Si1,0.601814730553343,0.575722873210907,Ag8SiSe6,298.0,Ag8Se6Si1,https://doi.org/10.1021/acsami.0c15877,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,2,4976,Ag8Se6Si1,0.6354167421233096,0.575722873210907,Ag8SiSe6,298.0,Ag8Se6Si1,https://doi.org/10.1021/acsami.0c15877,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,3899,Ag2Se1,0.699391466882591,0.5688809156417847,Ag2Se1.03,310.0,Ag2Se1,https://doi.org/10.1021/acsami.1c18483,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,1,1036,S1Sn1,0.4953678117647059,0.549312949180603,SnS0.94Se0.06,300.0,S1Sn1,10.1126/science.aax5123,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+SXGBd paper-code-style,0,1906,Ba8Ga16Sn30,0.42745,0.5443107485771179,Ba7.97Ga15.95Sn30.05,300.0,Ba8Ga16Sn30,https://doi.org/10.1021/acs.chemmater.5b00025,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+SXGBd paper-code-style,0,2532,Ag2Se1,0.38704455223880596,0.5439712405204773,Ag2.0Se0.6Te0.4,300.0,Ag2Se1,https://doi.org/10.1021/acs.inorgchem.1c01563,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+SXGBd paper-code-style,0,3895,Ag2Se1,0.8,0.5422592163085938,Ag2Se1.02,308.0,Ag2Se1,https://doi.org/10.1021/acsami.1c18483,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,3887,Ag2Se1,0.7710281211977931,0.5341896414756775,Ag2Se1.0025,305.0,Ag2Se1,https://doi.org/10.1021/acsami.1c18483,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,3879,Ag2Se1,0.69,0.5319300889968872,Ag2Se,309.0,Ag2Se1,https://doi.org/10.1021/acsami.1c18483,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+SXGBd paper-code-style,0,1928,Ba8Ga16Sn30,0.4983555820210186,0.5074809789657593,Ba8.01Ga15.89Zn0.006Sn30.1,300.0,Ba8Ga16Sn30,https://doi.org/10.1021/acs.chemmater.5b00025,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+SXGBd paper-code-style,0,3883,Ag2Se1,0.711,0.5053945779800415,Ag2Se0.98,307.0,Ag2Se1,https://doi.org/10.1021/acsami.1c18483,"290 <= T <= 310, ZT >= 0.5",1,1,TP

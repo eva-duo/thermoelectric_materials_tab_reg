@@ -1,0 +1,13 @@
+task,method,actual_negative_predicted_negative,actual_negative_predicted_positive,actual_positive_predicted_negative,actual_positive_predicted_positive
+ZT >= 1.5,SXGBd paper-code-style,5156,5,22,22
+ZT >= 1.5,XGB ESTM only,5159,2,44,0
+ZT >= 1.5,XGBd Starry merged,5159,2,22,22
+"290 <= T <= 310, ZT >= 0.5",SXGBd paper-code-style,358,4,2,19
+"290 <= T <= 310, ZT >= 0.5",XGB ESTM only,362,0,21,0
+"290 <= T <= 310, ZT >= 0.5",XGBd Starry merged,351,11,0,21
+"300 <= T <= 600, ZT >= 0.8",SXGBd paper-code-style,2984,26,99,86
+"300 <= T <= 600, ZT >= 0.8",XGB ESTM only,2996,14,169,16
+"300 <= T <= 600, ZT >= 0.8",XGBd Starry merged,2965,45,102,83
+"T >= 600, ZT >= 1.5",SXGBd paper-code-style,1908,5,21,22
+"T >= 600, ZT >= 1.5",XGB ESTM only,1911,2,43,0
+"T >= 600, ZT >= 1.5",XGBd Starry merged,1911,2,21,22

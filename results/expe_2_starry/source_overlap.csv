@@ -1,0 +1,4 @@
+fold,estm_train,estm_test,test_families,source_total,source_matches_test_family,source_matches_test_doi,source_matches_test_composition,source_excluded_union,source_used,missing_source_doi,test_formulas_canonicalized
+0,3523,1682,83,284384,46085,2103,10982,46800,237584,0,1682
+1,3667,1538,82,284384,30363,2096,9630,31352,253032,0,1538
+2,3220,1985,82,284384,55958,2280,9292,56546,227838,0,1985

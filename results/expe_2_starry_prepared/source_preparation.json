@@ -1,0 +1,15 @@
+{
+  "source": "/root/autodl-tmp/SIMD/dataset/starry_full/ThermoelectricMaterials_curves.csv",
+  "sha256": "e0568d62455332aac56e7a337a8dc843514d0a59319c5cba96ca08d934619b23",
+  "counts": {
+    "all_curves": 160105,
+    "temperature_K_zt_curves": 20985,
+    "invalid_points": 2185,
+    "accepted_curves": 20412,
+    "accepted_points": 284532,
+    "invalid_array_curves": 150,
+    "invalid_formula_curves": 423
+  },
+  "filters": "prop_x=Temperature, prop_y=ZT, unit_x=K, unit_y=-; finite T>0, ZT>=0; strict formula token validation; no interpolation",
+  "warning": "Starry is text-mined; theoretical/experimental labels and quality not independently verified. Not guaranteed identical to the 2022 paper's cleaned snapshot."
+}

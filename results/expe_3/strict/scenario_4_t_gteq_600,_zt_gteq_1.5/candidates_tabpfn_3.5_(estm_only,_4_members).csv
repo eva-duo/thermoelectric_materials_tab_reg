@@ -1,0 +1,2 @@
+method,fold,row_id,family,actual_ZT,predicted_ZT,formula,temperature,system,reference,task,actual_label,predicted_label,outcome
+"TabPFN 3.5 (ESTM only, 4 members)",1,2356,Ge12Li1Sb2Te15,1.45,1.5224860794081838,LiGe11.5Sb2Te15,723.0,Ge12Li1Sb2Te15,https://doi.org/10.1021/acs.chemmater.8b03609,"T >= 600, ZT >= 1.5",0,1,FP

@@ -1,0 +1,12 @@
+method,fold,row_id,family,actual_ZT,predicted_ZT,formula,temperature,system,reference,task,actual_label,predicted_label,outcome
+"TabPFN 3.5 (ESTM only, 4 members)",1,2360,Ge4Li1Sb2Te7,1.28,1.15867675236871,LiGe3.5Sb2Te7,573.0,Ge4Li1Sb2Te7,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",1,2354,Ge12Li1Sb2Te15,1.2029933726409223,1.0880271014729281,LiGe11.5Sb2Te15,573.0,Ge12Li1Sb2Te15,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",1,66,In4Se2,0.8597507380716017,1.0732935268383497,In4Se2.32Cl0.03,598.0,In4Se2,10.1002/adma.201004739,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",1,2359,Ge4Li1Sb2Te7,1.04,1.038675151400194,LiGe3.5Sb2Te7,523.0,Ge4Li1Sb2Te7,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",0,2341,Ge11Li2Sb2Te15,1.036,1.0150078407175156,Li2Ge11Sb2Te15,573.0,Ge11Li2Sb2Te15,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",0,2347,Ge3Li2Sb2Te7,1.2091692660846065,0.9248423935572132,Li2Ge3Sb2Te7,573.0,Ge3Li2Sb2Te7,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",1,2358,Ge4Li1Sb2Te7,0.75,0.8928961567602788,LiGe3.5Sb2Te7,473.0,Ge4Li1Sb2Te7,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",0,1,FP
+"TabPFN 3.5 (ESTM only, 4 members)",1,2353,Ge12Li1Sb2Te15,1.06,0.8916629973727733,LiGe11.5Sb2Te15,523.0,Ge12Li1Sb2Te15,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",0,2340,Ge11Li2Sb2Te15,0.8873090203904002,0.8768205523296486,Li2Ge11Sb2Te15,523.0,Ge11Li2Sb2Te15,https://doi.org/10.1021/acs.chemmater.8b03609,"300 <= T <= 600, ZT >= 0.8",1,1,TP
+"TabPFN 3.5 (ESTM only, 4 members)",1,65,In4Se2,0.7637634678259758,0.8504163268187447,In4Se2.32Cl0.03,523.0,In4Se2,10.1002/adma.201004739,"300 <= T <= 600, ZT >= 0.8",0,1,FP
+"TabPFN 3.5 (ESTM only, 4 members)",0,75,In4Se3,1.1490627634335204,0.8152366932268953,In4Se2.67Cl0.03,598.0,In4Se3,10.1002/adma.201004739,"300 <= T <= 600, ZT >= 0.8",1,1,TP

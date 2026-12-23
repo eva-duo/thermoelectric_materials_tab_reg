@@ -1,0 +1,17 @@
+{
+  "experiment": "Expe_2 paper-code-style",
+  "source_points": 284532,
+  "source_families": 2664,
+  "source_max_zt": null,
+  "fold_rule": "legacy NumPy permutation of family encounter order",
+  "source_overlap": "unrestricted Starry/ESTM family and DOI overlap, like public script",
+  "simd_training": "official direct known-family descriptors, includes in-family ZT-derived features",
+  "simd_features": "101 original + 101 standardized least-squares + 16 temperature-bin statistics",
+  "xgb_params": {
+    "max_depth": 7,
+    "n_estimators": 700,
+    "objective": "reg:squaredlogerror",
+    "n_jobs": -1
+  },
+  "warning": "Current Starry snapshot and preprocessing differ from 2022 source; score is not a clean generalization estimate."
+}

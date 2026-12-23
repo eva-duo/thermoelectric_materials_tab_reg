@@ -1,0 +1,12 @@
+{
+  "experiment": "Expe_3b",
+  "task": "Direct TabPFNClassifier and TabPFN regression-to-classifier screening",
+  "fold_rule": "legacy official-style ESTM pristine-family three folds",
+  "source_points": 284384,
+  "source_max_zt": 5.0,
+  "estm_context_limit": 2000,
+  "source_context_limit": 2000,
+  "classifier_n_estimators": 4,
+  "device": "cuda",
+  "important": "Direct classification predicts class labels; no thresholding of TabPFN regression predictions is used."
+}

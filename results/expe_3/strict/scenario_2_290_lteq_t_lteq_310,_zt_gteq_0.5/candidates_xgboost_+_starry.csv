@@ -1,0 +1,12 @@
+method,fold,row_id,family,actual_ZT,predicted_ZT,formula,temperature,system,reference,task,actual_label,predicted_label,outcome
+XGBoost + Starry,2,695,O1Zn1,0.012165933716814159,0.7973690629005432,Zn0.9Cd0.1Sc0.03O1.045,300.0,O1Zn1,10.1039/c6ta03126a,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+XGBoost + Starry,0,4569,Sb2Te3,0.8043513421621621,0.7101514339447021,Bi0.48Sb1.52Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsami.1c05525,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+XGBoost + Starry,0,3175,Sb2Te3,0.9766825159322035,0.7101514339447021,(Bi0.23Sb0.77)2Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+XGBoost + Starry,0,3244,Sb2Te3,1.05,0.7087357640266418,Er0.03(Bi0.23Sb0.77)1.97Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+XGBoost + Starry,0,3239,Sb2Te3,1.1329912361623615,0.7087357640266418,Er0.02(Bi0.23Sb0.77)1.98Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+XGBoost + Starry,0,3234,Sb2Te3,1.1675872386637587,0.7048924565315247,Er0.01(Bi0.23Sb0.77)1.99Te3,300.0,Sb2Te3,https://doi.org/10.1021/acsaem.1c01830,"290 <= T <= 310, ZT >= 0.5",1,1,TP
+XGBoost + Starry,1,2167,Mg3Sb2,0.21631903139,0.6180434823036194,Mg3.07Sb1.5Bi0.44Se0.06,300.0,Mg3Sb2,https://doi.org/10.1021/acs.chemmater.7b01746,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+XGBoost + Starry,1,2172,Mg3Sb2,0.21153925928571424,0.6152722239494324,Mg3.07Sb1.5Bi0.45Se0.05,300.0,Mg3Sb2,https://doi.org/10.1021/acs.chemmater.7b01746,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+XGBoost + Starry,1,2182,Mg3Sb2,0.2306565449707883,0.5813151597976685,Mg3.07Sb1.5Bi0.47Se0.03,300.0,Mg3Sb2,https://doi.org/10.1021/acs.chemmater.7b01746,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+XGBoost + Starry,1,2187,Mg3Sb2,0.3160636464987456,0.5754193067550659,Mg3.07Sb1.5Bi0.48Se0.02,300.0,Mg3Sb2,https://doi.org/10.1021/acs.chemmater.7b01746,"290 <= T <= 310, ZT >= 0.5",0,1,FP
+XGBoost + Starry,1,2177,Mg3Sb2,0.23592987467178164,0.5450025796890259,Mg3.07Sb1.5Bi0.46Se0.04,300.0,Mg3Sb2,https://doi.org/10.1021/acs.chemmater.7b01746,"290 <= T <= 310, ZT >= 0.5",0,1,FP

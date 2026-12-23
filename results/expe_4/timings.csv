@@ -1,0 +1,5 @@
+method,seconds
+SIMD preprocessing,7.442515512928367
+XGBd paper-code-style,7.401545111089945
+SXGBd paper-code-style,13.036569580435753
+TabPFN 3.5 Regression,82.73796525038779

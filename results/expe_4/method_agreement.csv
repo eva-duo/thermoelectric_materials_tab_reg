@@ -1,0 +1,4 @@
+method_a,method_b,spearman_rank_correlation,top_10_percent_intersection,top_10_percent_jaccard
+XGBd paper-code-style,SXGBd paper-code-style,0.5006793516545605,483,0.31839156229400134
+XGBd paper-code-style,TabPFN 3.5 Regression,0.056052589811785326,261,0.15008625646923518
+SXGBd paper-code-style,TabPFN 3.5 Regression,-0.03372561198244256,257,0.1474469305794607

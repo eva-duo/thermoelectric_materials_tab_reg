@@ -1,0 +1,6 @@
+condition,observations
+ZT < 0,0
+ZT > 5,148
+ZT > 10,145
+T <= 0,0
+T > 2000,0

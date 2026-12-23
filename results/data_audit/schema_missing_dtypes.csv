@@ -1,0 +1,20 @@
+source,column,dtype,rows,missing,missing_fraction,unique,numeric_non_null
+ESTM raw,Formula,str,5205,0,0.0,880,0
+ESTM raw,temperature(K),float64,5205,0,0.0,445,5205
+ESTM raw,seebeck_coefficient(μV/K),float64,5205,0,0.0,4073,5205
+ESTM raw,electrical_conductivity(S/m),float64,5205,0,0.0,4599,5205
+ESTM raw,thermal_conductivity(W/mK),float64,5205,0,0.0,3703,5205
+ESTM raw,power_factor(W/mK2),float64,5205,0,0.0,5179,5205
+ESTM raw,ZT,float64,5205,0,0.0,4998,5205
+ESTM raw,reference,str,5205,0,0.0,197,0
+Starry prepared,formula,str,284532,0,0.0,13480,0
+Starry prepared,temperature,float64,284532,0,0.0,232294,284532
+Starry prepared,ZT,float64,284532,0,0.0,251071,284532
+Starry prepared,system,str,284532,0,0.0,2664,0
+Starry prepared,canonical,str,284532,0,0.0,12847,0
+Starry prepared,doi,str,284532,0,0.0,4082,0
+Starry prepared,sid,int64,284532,0,0.0,4082,284532
+Starry prepared,sample_id,int64,284532,0,0.0,20104,284532
+Starry prepared,figure_id,int64,284532,0,0.0,4879,284532
+Starry prepared,figure_name,str,284532,0,0.0,671,117653
+Starry prepared,point_index,int64,284532,0,0.0,137,284532

@@ -1,0 +1,3 @@
+method,fold,row_id,family,actual_ZT,predicted_ZT,formula,temperature,system,reference,task,actual_label,predicted_label,outcome
+XGB ESTM only,1,2350,Ge3Li2Sb2Te7,1.469,1.8167725801467896,Li2Ge3Sb2Te7,723.0,Ge3Li2Sb2Te7,https://doi.org/10.1021/acs.chemmater.8b03609,"T >= 600, ZT >= 1.5",0,1,FP
+XGB ESTM only,1,2349,Ge3Li2Sb2Te7,1.3969429516100385,1.7056481838226318,Li2Ge3Sb2Te7,673.0,Ge3Li2Sb2Te7,https://doi.org/10.1021/acs.chemmater.8b03609,"T >= 600, ZT >= 1.5",0,1,FP

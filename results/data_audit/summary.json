@@ -1,0 +1,33 @@
+{
+  "estm": {
+    "raw_rows": 5205,
+    "accepted_rows": 5205,
+    "unique_formulas": 880,
+    "unique_material_systems": 247,
+    "elements_present": 65,
+    "temperature_min": 10.0,
+    "temperature_max": 1275.0,
+    "zt_high_count": 44,
+    "zt_high_fraction": 0.00845341018251681,
+    "exact_duplicate_rows": 0,
+    "formula_temperature_zt_duplicates": 0
+  },
+  "starry": {
+    "rows": 284532,
+    "unique_formulas": 13480,
+    "unique_material_systems": 2664,
+    "unique_dois": 4082,
+    "exact_duplicate_rows": 0,
+    "formula_temperature_zt_duplicates": 386,
+    "rows_zt_gt_5": 148,
+    "max_zt": 13054.0
+  },
+  "paths": {
+    "estm": "/root/autodl-tmp/SIMD/dataset/estm.xlsx",
+    "starry": "/root/autodl-tmp/SIMD/results/expe_2_starry_prepared/starry_zt_clean.csv"
+  },
+  "warnings": [
+    "Current Starry export is not verified identical to the paper's 2022 cleaned snapshot.",
+    "The Starry input remains a text-mined mixed experimental/theoretical source."
+  ]
+}
