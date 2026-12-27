@@ -1,0 +1,23 @@
+{
+  "task": "ESTM-only paper-style material-group extrapolation",
+  "starry_used": false,
+  "estm_rows": 5205,
+  "fold_rule": "pristine material system, np.random.RandomState permutation, np.array_split",
+  "folds": 3,
+  "seed": 0,
+  "models": [
+    "XGBoost 101d",
+    "TabPFN 101d",
+    "TabPFN 10-slot",
+    "TabICLv2 101d",
+    "TabICLv2 10-slot"
+  ],
+  "n_estimators": 8,
+  "augmentation": "same-formula linear temperature interpolation within training fold only",
+  "augmentation_points": 1,
+  "xgboost": {
+    "max_depth": 7,
+    "n_estimators": 700,
+    "objective": "reg:squaredlogerror"
+  }
+}

@@ -1,0 +1,2 @@
+protocol,method,fold,context_type,n_context,seconds,n_test,MAE,RMSE,R2,high_ZT_n,high_ZT_MAE,high_ZT_RMSE
+original-compatible,TabPFN 10-slot ESTM only,0,none,3564,2.5486651258543134,1641,0.22495745168399006,0.31627220132885425,0.12908627737023337,4,1.2241962003390494,1.341703240835825

@@ -1,0 +1,4 @@
+protocol,fold,source_total,source_used,estm_train,estm_test
+original-compatible,0,284384,284384,3564,1641
+original-compatible,1,284384,284384,3437,1768
+original-compatible,2,284384,284384,3409,1796

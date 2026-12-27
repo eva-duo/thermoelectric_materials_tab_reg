@@ -1,0 +1,5 @@
+target,method,R2_original_mean,MAE_original_mean,RMSE_original_mean
+ZT,TabPFN 10-slot 3.5 Regression (4-member ensemble),0.918936302369031,0.05170436865524188,0.09871728377642673
+electrical_conductivity(S/m),CatBoost,0.6692360899258448,35694.7193031517,579907.6012922314
+seebeck_coefficient(μV/K),XGBoost,0.9492861948473252,21.800427618584447,46.987715649479355
+thermal_conductivity(W/mK),TabPFN 10-slot 3.5 Regression (4-member ensemble),0.8158921797466815,0.2504887984604008,1.3448019709980954

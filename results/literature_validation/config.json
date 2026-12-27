@@ -1,0 +1,8 @@
+{
+  "purpose": "Identify validation-ready candidates and prevent training-source papers from being presented as independent validation.",
+  "candidate_queue_rows": 19,
+  "training_source_match_rows": 2,
+  "independent_literature_points": 0,
+  "warning": "No independent Ag/Ti curve values were supplied. The paper citations are queued but not converted into validation numbers.",
+  "required_next_input": "A separate literature extraction CSV with DOI, host composition, dopant, concentration, temperature, experimental ZT, digitization source, and source-holdout flag."
+}

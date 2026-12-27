@@ -1,0 +1,11 @@
+method,dopant,top100_candidate_count,best_predicted_ZT_300K,independent_literature_points,validation_status
+XGBoost ESTM only,Ag,0,,0,promising_candidate_only
+XGBoost ESTM only,Ti,0,,0,promising_candidate_only
+XGBd paper-code-style,Ag,0,,0,promising_candidate_only
+XGBd paper-code-style,Ti,0,,0,promising_candidate_only
+SXGBd paper-code-style,Ag,0,,0,promising_candidate_only
+SXGBd paper-code-style,Ti,0,,0,promising_candidate_only
+TabPFN 10-slot ESTM only,Ag,0,,0,promising_candidate_only
+TabPFN 10-slot ESTM only,Ti,0,,0,promising_candidate_only
+TabPFN 10-slot + Starry KNN,Ag,5,1.1604969269335825,0,promising_candidate_only
+TabPFN 10-slot + Starry KNN,Ti,0,,0,promising_candidate_only

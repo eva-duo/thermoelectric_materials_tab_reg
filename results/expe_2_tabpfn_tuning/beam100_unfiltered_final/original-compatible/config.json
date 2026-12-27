@@ -1,0 +1,20 @@
+{
+  "experiment": "Expe_2 TabPFN context ablations",
+  "protocol": "original-compatible",
+  "fold_rule": "same as expe_2_starry_paper_style",
+  "source_points": 284532,
+  "source_limits": [
+    1
+  ],
+  "estm_context_limit": 3564,
+  "tabpfn_input_schema": {
+    "representation": "10-slot",
+    "element": "string",
+    "amount": "float",
+    "temperature": "float"
+  },
+  "retrieval": "Nearest Starry source rows are selected in standardized numeric 10-slot space: atomic numbers, stoichiometric amounts, n_elements and temperature; no target labels are used",
+  "simd": "paper-code-style direct descriptors on sampled context",
+  "weights": "/root/autodl-tmp/SIMD/models/tabpfn-v3-regressor-v3_default.ckpt",
+  "ensemble_size": 8
+}

@@ -1,0 +1,22 @@
+{
+  "experiment": "Expe_2 TabPFN context ablations",
+  "protocol": "strict",
+  "fold_rule": "same as expe_2_starry strict family holdout",
+  "source_points": 284384,
+  "source_limits": [
+    1000,
+    2000,
+    4000
+  ],
+  "estm_context_limit": 3564,
+  "tabpfn_input_schema": {
+    "representation": "10-slot",
+    "element": "string",
+    "amount": "float",
+    "temperature": "float"
+  },
+  "retrieval": "Nearest Starry source rows are selected in standardized 101-D feature space, but TabPFN fits six element/amount slots; no target labels are used for retrieval",
+  "simd": "cross-fitted target descriptors",
+  "weights": "/root/autodl-tmp/SIMD/models/tabpfn-v3-regressor-v3_default.ckpt",
+  "ensemble_size": 4
+}

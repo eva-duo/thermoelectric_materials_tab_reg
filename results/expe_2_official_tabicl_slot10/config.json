@@ -1,0 +1,13 @@
+{
+  "protocol": "KRICT-DATA/SIMD official paper folds",
+  "task": "TabICLv2 zero-weight-update ICL with merged Starry and ESTM training fold",
+  "representation": "10-slot, NaN missing element categories",
+  "starry_rows": 284532,
+  "starry_filter": "none",
+  "weight_updates": 0,
+  "n_estimators": 8,
+  "fold_rule": "pristine material system, np.random.RandomState permutation",
+  "weights": "/root/autodl-tmp/SIMD/models/tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+  "expected_paper_source_rows": 215683,
+  "exact_paper_data_available": false
+}

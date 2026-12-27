@@ -1,0 +1,10 @@
+{
+  "task": "ESTM-only xRFM HPO material-family extrapolation",
+  "representation": "101 sparse elemental amounts plus temperature",
+  "starry_used": false,
+  "fold_rule": "official pristine material-group folds",
+  "n_hyperopt_steps": 5,
+  "time_limit_s": null,
+  "validation": "XRFM_HPO internal held-out validation within training fold only",
+  "seed": 0
+}

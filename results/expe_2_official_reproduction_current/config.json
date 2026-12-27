@@ -1,0 +1,18 @@
+{
+  "protocol": "KRICT-DATA/SIMD exec.py and official simd package code path",
+  "estm_rows": 5205,
+  "source_rows": 284532,
+  "expected_paper_source_rows": 215683,
+  "exact_paper_data_available": false,
+  "atomic_attributes": "mendeleev 0.9.0 elements.db: atomic_number, atomic_volume, atomic_weight",
+  "folds": 3,
+  "seed": 0,
+  "fold_rule": "pristine material system, np.random.RandomState permutation, np.array_split",
+  "simd": "official MatSysDict and Dataset.set_sys_info, k=1",
+  "xgboost": {
+    "max_depth": 7,
+    "n_estimators": 700,
+    "objective": "reg:squaredlogerror"
+  },
+  "warning": "Official code path is reproduced, but official result 0.71 cannot be claimed unless the paper's 2022 cleaned Starry snapshot is supplied."
+}

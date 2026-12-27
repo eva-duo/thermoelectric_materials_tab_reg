@@ -1,0 +1,16 @@
+{
+  "experiment": "Expe_2 extended transfer baselines",
+  "protocol": "original-compatible",
+  "source_rows": 284384,
+  "max_zt": 5.0,
+  "models": [
+    "CatBoost",
+    "FCNNd Starry + ESTM merged",
+    "FCNNf Starry pretrain + ESTM finetune",
+    "LightGBM",
+    "Random Forest"
+  ],
+  "folds": 3,
+  "seed": 0,
+  "quick": false
+}

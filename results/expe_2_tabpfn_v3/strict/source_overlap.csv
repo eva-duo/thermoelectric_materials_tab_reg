@@ -1,0 +1,4 @@
+fold,protocol,source_total,source_used_pool,estm_train,estm_test
+0,strict,284384,237584,3523,1682
+1,strict,284384,253032,3667,1538
+2,strict,284384,227838,3220,1985

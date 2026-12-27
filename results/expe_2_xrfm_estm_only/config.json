@@ -1,0 +1,15 @@
+{
+  "task": "ESTM-only xRFM material-family extrapolation",
+  "representation": "101 sparse elemental amounts plus temperature",
+  "starry_used": false,
+  "rows": 5205,
+  "fold_rule": "official pristine-material family folds",
+  "validation": "random row split inside each ESTM training fold only",
+  "validation_ratio": 0.2,
+  "folds": 3,
+  "seed": 0,
+  "max_leaf_size": 60000,
+  "iters": 3,
+  "kernel": "l2",
+  "tuning_metric": "mse"
+}

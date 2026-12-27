@@ -1,0 +1,10 @@
+{
+  "generated_from": {
+    "experiment_1": "/root/autodl-tmp/SIMD/results/expe_1/comparison.csv",
+    "experiment_2": "/root/autodl-tmp/SIMD/results/expe_2_consolidated",
+    "experiment_3": "/root/autodl-tmp/SIMD/results/expe_3",
+    "experiment_4": "/root/autodl-tmp/SIMD/results/expe_4/comparison.csv",
+    "representation": "/root/autodl-tmp/SIMD/results/representation/probe_comparison.csv"
+  },
+  "note": "Only saved completed results are aggregated; no values are filled from the paper reference."
+}

@@ -1,0 +1,36 @@
+{
+  "experiment": "Representation analysis",
+  "outer_split": "pristine material-system holdout",
+  "outer_folds": 3,
+  "inner_embedding_folds": 3,
+  "embedding_api": "TabPFNRegressor.get_embeddings(X, data_source='test')",
+  "tabpfn_input_schema": {
+    "representation": "10-slot",
+    "element": "string",
+    "amount": "float",
+    "temperature": "float"
+  },
+  "ensemble_aggregation": "mean over estimator axis",
+  "training_embedding_rule": "inner-KFold OOF; each embedded training row excluded from its embedding-model context",
+  "test_embedding_rule": "model fit on all outer-training rows; test labels never supplied",
+  "fit_mode": "fit_preprocessors",
+  "extension_note": "tabpfn-extensions 0.7.0 is installed but its package-level TabPFNEmbedding import is incompatible with scikit-learn 1.10; the documented public get_embeddings OOF workflow is implemented directly.",
+  "visualization": "PCA and UMAP fit on outer-training representation and transformed to test representation",
+  "probe": "PCA(<=64) + Ridge(alpha=1.0), all fitted only on outer-training representations; PCA preserves no post-hoc rescaling of low-variance components",
+  "tabpfn_embedding_timings": [
+    {
+      "fold": 0,
+      "seconds": 6.191001815721393
+    },
+    {
+      "fold": 1,
+      "seconds": 5.715676864609122
+    },
+    {
+      "fold": 2,
+      "seconds": 5.129744214937091
+    }
+  ],
+  "weights": "/root/autodl-tmp/SIMD/models/tabpfn_3_5/tabpfn-v3.5-20260909.safetensors",
+  "device": "cuda"
+}
