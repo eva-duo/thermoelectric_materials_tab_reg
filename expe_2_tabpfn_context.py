@@ -26,13 +26,14 @@ from tabpfn import TabPFNRegressor
 
 from expe_2 import family_split
 from expe_2_starry_paper import make_simd, paper_folds
-from reproduce import ROOT, load_estm, sparse_features, atomic_attributes
+from reproduce import (ELEMENT_INDEX, ROOT, atomic_attributes, load_estm, sparse_features,
+                      tabpfn_categorical_indices, tabpfn_slot_features)
 from simd_descriptor import FamilyDescriptor, cross_fit
 from starry_data import normalize_doi, validated_formula
 
 DATA = ROOT / "dataset" / "estm.xlsx"
 SOURCE = ROOT / "results" / "expe_2_starry_prepared" / "starry_zt_clean.csv"
-WEIGHTS = ROOT / "models" / "tabpfn_3_5" / "tabpfn-v3.5-20260909.safetensors"
+WEIGHTS = ROOT / "models" / "tabpfn-v3-regressor-v3_default.ckpt"
 OUTPUT = ROOT / "results" / "expe_2_tabpfn_context"
 
 
@@ -47,8 +48,14 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--folds", type=int, default=3)
     result.add_argument("--seed", type=int, default=0)
     result.add_argument("--ensemble-size", type=int, default=4)
+    result.add_argument("--softmax-temperature", type=float, default=1.0)
+    result.add_argument("--average-before-softmax", action=argparse.BooleanOptionalAction, default=True)
     result.add_argument("--source-limits", nargs="+", type=int, default=[1000, 2000, 4000])
-    result.add_argument("--max-zt", type=float, default=5.0)
+    result.add_argument("--beam-per-system", type=int, default=0,
+                        help="Run beam-expanded KNN retrieval with this many Starry rows per ESTM system")
+    result.add_argument("--beam-width", type=int, default=10)
+    result.add_argument("--max-zt", type=float, default=0.0,
+                        help="Positive values filter Starry ZT; 0 disables filtering")
     result.add_argument("--estm-context-limit", type=int, default=3564)
     return result
 
@@ -78,6 +85,17 @@ def random_indices(size: int, limit: int, seed: int) -> np.ndarray:
     return np.random.default_rng(seed).choice(size, size=limit, replace=False)
 
 
+def tabpfn_numeric_retrieval(frame: pd.DataFrame) -> np.ndarray:
+    result = pd.DataFrame({"n_elements": frame["n_elements"].astype(float)})
+    for slot in range(1, 11):
+        result[f"element_{slot}"] = frame[f"element_{slot}"].map(
+            lambda value: ELEMENT_INDEX.get(str(value), 0)
+        ).astype(float)
+        result[f"amount_{slot}"] = frame[f"amount_{slot}"].astype(float)
+    result["temperature"] = frame["temperature"].astype(float)
+    return result.to_numpy(np.float32)
+
+
 def nearest_source_indices(train_x: np.ndarray, source_x: np.ndarray, test_x: np.ndarray,
                           limit: int) -> np.ndarray:
     if len(source_x) <= limit:
@@ -91,21 +109,62 @@ def nearest_source_indices(train_x: np.ndarray, source_x: np.ndarray, test_x: np
     return np.argpartition(distances, limit - 1)[:limit]
 
 
+def beam_knn_source_indices(train_x: np.ndarray, source_x: np.ndarray,
+                           test_x: np.ndarray, test_groups: np.ndarray,
+                           per_system: int, beam_width: int) -> np.ndarray:
+    scaler = StandardScaler().fit(train_x)
+    source_scaled = scaler.transform(source_x)
+    neighbor = NearestNeighbors(
+        n_neighbors=min(max(beam_width * 3, 20), len(source_x)),
+        algorithm="brute", metric="euclidean", n_jobs=-1,
+    )
+    neighbor.fit(source_scaled)
+    selected_all: set[int] = set()
+    for group in pd.unique(test_groups):
+        query = scaler.transform(test_x[test_groups == group])
+        centroid = query.mean(axis=0, keepdims=True)
+        selected: set[int] = set()
+        frontier: list[int] = []
+        initial = neighbor.kneighbors(centroid, n_neighbors=min(beam_width, len(source_x)),
+                                      return_distance=False)[0]
+        frontier.extend(map(int, initial))
+        selected.update(frontier)
+        while len(selected) < per_system and frontier:
+            expanded = neighbor.kneighbors(source_scaled[frontier], return_distance=False)
+            candidates = sorted(set(map(int, expanded.ravel())) - selected)
+            if not candidates:
+                break
+            distances = np.linalg.norm(source_scaled[candidates] - centroid[0], axis=1)
+            order = np.argsort(distances)
+            take = [candidates[index] for index in order[: min(beam_width, per_system - len(selected))]]
+            selected.update(take)
+            frontier = take
+        if len(selected) > per_system:
+            selected_list = np.asarray(sorted(selected), dtype=int)
+            distances = np.linalg.norm(source_scaled[selected_list] - centroid[0], axis=1)
+            selected = set(map(int, selected_list[np.argsort(distances)[:per_system]]))
+        selected_all.update(selected)
+    return np.asarray(sorted(selected_all), dtype=int)
+
+
 def sample_context(x: np.ndarray, y: np.ndarray, groups: np.ndarray, formulas: np.ndarray,
                    limit: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     indices = random_indices(len(x), limit, seed)
     return x[indices], y[indices], groups[indices], formulas[indices]
 
 
-def fit_predict(args: argparse.Namespace, train_x: np.ndarray, train_y: np.ndarray,
-                test_x: np.ndarray, seed: int) -> np.ndarray:
+def fit_predict(args: argparse.Namespace, train_x: pd.DataFrame, train_y: np.ndarray,
+                test_x: pd.DataFrame, seed: int) -> np.ndarray:
     model = TabPFNRegressor(
         model_path=str(args.weights.resolve()), device=args.device,
         n_estimators=args.ensemble_size, fit_mode="fit_preprocessors",
+        softmax_temperature=args.softmax_temperature,
+        average_before_softmax=args.average_before_softmax,
+        categorical_features_indices=tabpfn_categorical_indices(train_x),
         ignore_pretraining_limits=True, random_state=seed, show_progress_bar=False,
     )
-    model.fit(train_x.astype(np.float32), train_y.astype(np.float32))
-    prediction = np.asarray(model.predict(test_x.astype(np.float32)), dtype=float).reshape(-1)
+    model.fit(train_x, train_y.astype(np.float32))
+    prediction = np.asarray(model.predict(test_x), dtype=float).reshape(-1)
     del model
     gc.collect()
     if args.device.startswith("cuda") and torch.cuda.is_available():
@@ -146,10 +205,14 @@ def run_protocol(args: argparse.Namespace, protocol: str, frame: pd.DataFrame,
     output = args.output / protocol
     output.mkdir(parents=True, exist_ok=True)
     estm_x = sparse_features(frame).astype(np.float32)
+    estm_raw = tabpfn_slot_features(frame)
     estm_y = frame["ZT"].to_numpy(float)
     estm_groups = frame["system"].astype(str).to_numpy()
     estm_formulas = frame["formula"].astype(str).to_numpy()
     source_x = sparse_features(source).astype(np.float32)
+    source_raw = tabpfn_slot_features(source)
+    estm_retrieval = tabpfn_numeric_retrieval(estm_raw)
+    source_retrieval = tabpfn_numeric_retrieval(source_raw)
     source_y = source["ZT"].to_numpy(float)
     source_groups = source["system"].astype(str).to_numpy()
     source_formulas = source["formula"].astype(str).to_numpy()
@@ -160,49 +223,51 @@ def run_protocol(args: argparse.Namespace, protocol: str, frame: pd.DataFrame,
     for fold, (train, test) in enumerate(splits):
         keep = source_for_fold(source, frame, test, protocol == "strict")
         sx, sy = source_x[keep], source_y[keep]
+        sx_retrieval = source_retrieval[keep]
         sg, sf = source_groups[keep], source_formulas[keep]
         audits.append({
             "fold": fold, "protocol": protocol, "source_total": len(source),
             "source_used_pool": int(keep.sum()), "estm_train": len(train), "estm_test": len(test),
         })
-        base_x, base_y, base_g, base_f = sample_context(
-            estm_x[train], estm_y[train], estm_groups[train], estm_formulas[train],
-            args.estm_context_limit, args.seed + fold,
-        )
+        sampled = random_indices(len(train), min(args.estm_context_limit, len(train)), args.seed + fold)
+        base_indices = train[sampled]
+        base_x = estm_raw.iloc[base_indices].reset_index(drop=True)
+        base_y = estm_y[base_indices]
 
-        variants = [("TabPFN ESTM only", base_x, base_y, estm_x[test], "none")]
-        strict_train_x, strict_test_x = make_simd_context(
-            protocol, base_x, base_y, base_g, base_f,
-            estm_x[test], estm_groups[test], estm_formulas[test], args.seed + fold + 500,
-        )
-        variants.append(("TabPFN + SIMD", strict_train_x, base_y, strict_test_x, "none"))
+        variants = [("TabPFN 10-slot ESTM only", base_x, base_y,
+                     estm_raw.iloc[test].reset_index(drop=True), "none")]
 
         random_source_by_limit = {}
         nearest_source_by_limit = {}
         for source_limit in args.source_limits:
             limit = min(source_limit, len(sx))
             random_source_by_limit[source_limit] = random_indices(len(sx), limit, args.seed + fold + source_limit)
-            nearest_source_by_limit[source_limit] = nearest_source_indices(estm_x[train], sx, estm_x[test], limit)
+            nearest_source_by_limit[source_limit] = nearest_source_indices(
+                estm_retrieval[train], sx_retrieval, estm_retrieval[test], limit
+            )
 
         for source_limit in args.source_limits:
             for selection, indices in (
                 ("random", random_source_by_limit[source_limit]),
                 ("KNN", nearest_source_by_limit[source_limit]),
             ):
-                context_x = np.vstack((base_x, sx[indices]))
+                source_raw_indices = np.flatnonzero(keep)[indices]
+                context_x = pd.concat((base_x, source_raw.iloc[source_raw_indices]), ignore_index=True)
                 context_y = np.r_[base_y, sy[indices]]
-                name = f"TabPFN + Starry {selection} (source={len(indices)})"
-                variants.append((name, context_x, context_y, estm_x[test], selection))
-                if selection == "random":
-                    context_groups = np.r_[base_g, sg[indices]]
-                    context_formulas = np.r_[base_f, sf[indices]]
-                    simd_train, simd_test = make_simd_context(
-                        protocol, context_x, context_y, context_groups, context_formulas,
-                        estm_x[test], estm_groups[test], estm_formulas[test],
-                        args.seed + fold + source_limit + 1000,
-                    )
-                    variants.append((f"TabPFN + Starry + SIMD random (source={len(indices)})",
-                                     simd_train, context_y, simd_test, selection))
+                name = f"TabPFN 10-slot + Starry {selection} (source={len(indices)})"
+                variants.append((name, context_x, context_y, estm_raw.iloc[test].reset_index(drop=True), selection))
+        if args.beam_per_system > 0:
+            beam_indices = beam_knn_source_indices(
+                estm_retrieval[train], sx_retrieval, estm_retrieval[test],
+                estm_groups[test], args.beam_per_system, args.beam_width,
+            )
+            source_raw_indices = np.flatnonzero(keep)[beam_indices]
+            context_x = pd.concat((base_x, source_raw.iloc[source_raw_indices]), ignore_index=True)
+            context_y = np.r_[base_y, sy[beam_indices]]
+            variants.append((
+                f"TabPFN 10-slot + Starry beam-KNN ({args.beam_per_system}/system)",
+                context_x, context_y, estm_raw.iloc[test].reset_index(drop=True), "beam-knn",
+            ))
 
         for method, train_x, train_y, test_x, context_type in variants:
             start = time.perf_counter()
@@ -241,7 +306,8 @@ def run_protocol(args: argparse.Namespace, protocol: str, frame: pd.DataFrame,
         "source_points": len(source),
         "source_limits": args.source_limits,
         "estm_context_limit": args.estm_context_limit,
-        "retrieval": "Nearest Starry source rows to any test input in standardized 101-D feature space; no target labels",
+        "tabpfn_input_schema": {"representation": "10-slot", "element": "string", "amount": "float", "temperature": "float"},
+        "retrieval": "Nearest Starry source rows are selected in standardized numeric 10-slot space: atomic numbers, stoichiometric amounts, n_elements and temperature; no target labels are used",
         "simd": "cross-fitted target descriptors" if protocol == "strict" else "paper-code-style direct descriptors on sampled context",
         "weights": str(args.weights.resolve()),
         "ensemble_size": args.ensemble_size,

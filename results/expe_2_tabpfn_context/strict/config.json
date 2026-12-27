@@ -9,7 +9,13 @@
     4000
   ],
   "estm_context_limit": 3564,
-  "retrieval": "Nearest Starry source rows to any test input in standardized 101-D feature space; no target labels",
+  "tabpfn_input_schema": {
+    "representation": "10-slot",
+    "element": "string",
+    "amount": "float",
+    "temperature": "float"
+  },
+  "retrieval": "Nearest Starry source rows are selected in standardized 101-D feature space, but TabPFN fits six element/amount slots; no target labels are used for retrieval",
   "simd": "cross-fitted target descriptors",
   "weights": "/root/autodl-tmp/SIMD/models/tabpfn_3_5/tabpfn-v3.5-20260909.safetensors",
   "ensemble_size": 4

@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from reproduce import RunConfig, load_estm, models, sparse_features  # noqa: E402
 
-WEIGHTS = ROOT / "models" / "tabpfn_3_5" / "tabpfn-v3.5-20260909.safetensors"
+WEIGHTS = ROOT / "models" / "tabpfn-v3-regressor-v3_default.ckpt"
 DATA = ROOT / "dataset" / "estm.xlsx"
 OUTPUT = ROOT / "results" / "expe_2"
 DISPLAY_NAMES = {

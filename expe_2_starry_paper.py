@@ -84,7 +84,7 @@ def make_simd(train_x, train_y, train_groups, train_formulas, test_x, test_group
             if group in lookup:
                 descriptor = descriptors[lookup[group]]
             else:
-                query = official_anchor(str(formula), query_attributes)
+                query = official_anchor(pristine_formula(str(formula)), query_attributes)
                 # Preserve the public repo's source/query attribute-scaling asymmetry.
                 dist = ((anchor_matrix - query) ** 2).sum(axis=1) + 1e-6
                 nearest = int(np.argmin(dist))

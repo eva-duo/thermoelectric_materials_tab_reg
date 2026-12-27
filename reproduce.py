@@ -133,6 +133,41 @@ def sparse_features(frame: pd.DataFrame) -> np.ndarray:
     return vectors
 
 
+def tabpfn_slot_features(frame: pd.DataFrame, include_fraction: bool = False, max_elements: int = 10) -> pd.DataFrame:
+    """Encode compositions into fixed element/amount slots for TabPFN."""
+    rows = []
+    for formula in frame["formula"]:
+        parsed = sorted(formula_ratios(str(formula)).items(), key=lambda item: ELEMENT_INDEX[item[0]])
+        if len(parsed) > max_elements:
+            raise ValueError(f"Formula {formula!r} has {len(parsed)} elements; max_elements={max_elements}")
+        total = sum(amount for _, amount in parsed)
+        row = {"n_elements": len(parsed)}
+        for slot in range(max_elements):
+            if slot < len(parsed):
+                element, amount = parsed[slot]
+                row[f"element_{slot + 1}"] = element
+                row[f"amount_{slot + 1}"] = float(amount)
+                if include_fraction:
+                    row[f"fraction_{slot + 1}"] = float(amount / total) if total else 0.0
+            else:
+                row[f"element_{slot + 1}"] = np.nan
+                row[f"amount_{slot + 1}"] = 0.0
+                if include_fraction:
+                    row[f"fraction_{slot + 1}"] = 0.0
+        rows.append(row)
+    result = pd.DataFrame(rows, index=frame.index)
+    element_columns = [f"element_{slot}" for slot in range(1, max_elements + 1)]
+    for column in element_columns:
+        result[column] = result[column].astype("category")
+    result["temperature"] = pd.to_numeric(frame["temperature"], errors="coerce").astype(float).to_numpy()
+    return result
+
+
+def tabpfn_categorical_indices(frame: pd.DataFrame) -> list[int]:
+    """Return positional indices of TabPFN element-slot categorical columns."""
+    return [index for index, column in enumerate(frame.columns) if column.startswith("element_")]
+
+
 def atomic_attributes() -> np.ndarray:
     table = fetch_table("elements")
     volume_column = "atomic_volume" if "atomic_volume" in table.columns else (

@@ -44,10 +44,11 @@ from reproduce import (  # noqa: E402
     load_estm,
     models,
     sparse_features,
+    tabpfn_slot_features,
     transformed_target,
 )
 
-WEIGHTS = ROOT / "models" / "tabpfn_3_5" / "tabpfn-v3.5-20260909.safetensors"
+WEIGHTS = ROOT / "models" / "tabpfn-v3-regressor-v3_default.ckpt"
 NAMES = {"RidgeReg": "Ridge Regression", "KNNR": "KNN", "SVR": "SVR",
          "GPR": "GPR", "FCNN": "FCNN", "RF": "Random Forest",
          "XGB": "XGBoost", "LGBM": "LightGBM", "CatBoost": "CatBoost"}
@@ -130,6 +131,7 @@ def run(args: argparse.Namespace) -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     frame = load_estm(args.data)
     x = sparse_features(frame).astype(np.float32)
+    tabpfn_x = tabpfn_slot_features(frame)
     splits = list(KFold(n_splits=args.folds, shuffle=True, random_state=args.seed).split(x))
     config = RunConfig(data=args.data, source=None, output=args.output, folds=args.folds,
                        seed=args.seed, quick=args.quick)
@@ -146,7 +148,8 @@ def run(args: argparse.Namespace) -> None:
         "log_transformed_targets": [
             "electrical_conductivity(S/m)", "thermal_conductivity(W/mK)"
         ],
-        "features": "100 elemental stoichiometric amounts plus temperature",
+        "features": "Traditional models: 100 elemental stoichiometric amounts plus temperature; TabPFN: ten element/amount categorical-numeric slots plus n_elements and temperature",
+        "tabpfn_input_schema": {"representation": "10-slot", "element": "string", "amount": "float", "temperature": "float"},
         "n_features": x.shape[1],
         "folds": args.folds,
         "seed": args.seed,
@@ -181,7 +184,9 @@ def run(args: argparse.Namespace) -> None:
     warning_path = args.output / "warnings.json"
     warning_rows = json.loads(warning_path.read_text()) if args.resume and warning_path.exists() else []
 
-    tabpfn_name = f"TabPFN 3.5 Regression ({args.ensemble_size}-member ensemble)"
+    checkpoint_name = args.weights.name
+    tabpfn_version = "v3" if "v3-default" in checkpoint_name or "v3-regressor" in checkpoint_name else "v3.5"
+    tabpfn_name = f"TabPFN 10-slot {tabpfn_version} Regression ({args.ensemble_size}-member ensemble)"
     method_keys = args.models or [*conventional, "TabPFN"]
     for target_index, target in enumerate(args.targets):
         original_y = frame[target].to_numpy(dtype=float)
@@ -205,8 +210,10 @@ def run(args: argparse.Namespace) -> None:
                 start = time.perf_counter()
                 with threadpool_limits(limits=args.cpu_threads), warnings.catch_warnings(record=True) as caught:
                     warnings.simplefilter("always")
-                    model.fit(x[train], model_y[train])
-                    model_prediction = np.asarray(model.predict(x[test]), dtype=float).reshape(-1)
+                    fit_x = tabpfn_x.iloc[train] if key == "TabPFN" else x[train]
+                    predict_x = tabpfn_x.iloc[test] if key == "TabPFN" else x[test]
+                    model.fit(fit_x, model_y[train])
+                    model_prediction = np.asarray(model.predict(predict_x), dtype=float).reshape(-1)
                 elapsed = time.perf_counter() - start
                 predicted_original = transformed_target(model_prediction, target, inverse=True)
                 if not np.isfinite(model_prediction).all() or not np.isfinite(predicted_original).all():

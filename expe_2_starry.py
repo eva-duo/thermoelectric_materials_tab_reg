@@ -26,7 +26,7 @@ from tabpfn import TabPFNRegressor
 from threadpoolctl import threadpool_limits
 
 from expe_2 import family_split
-from reproduce import ROOT, RunConfig, load_estm, models, sparse_features
+from reproduce import ROOT, RunConfig, load_estm, models, sparse_features, tabpfn_slot_features
 from simd_descriptor import FamilyDescriptor, cross_fit
 from starry_data import normalize_doi, validated_formula
 
@@ -35,7 +35,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data', type=Path, default=ROOT / 'dataset/estm.xlsx')
     p.add_argument('--source', type=Path, default=ROOT / 'results/expe_2_starry_prepared/starry_zt_clean.csv')
-    p.add_argument('--weights', type=Path, default=ROOT / 'models/tabpfn_3_5/tabpfn-v3.5-20260909.safetensors')
+    p.add_argument('--weights', type=Path, default=ROOT / 'models/tabpfn-v3-regressor-v3_default.ckpt')
     p.add_argument('--output', type=Path, default=ROOT / 'results/expe_2_starry')
     p.add_argument('--device', default='cuda')
     p.add_argument('--seed', type=int, default=0)
@@ -47,6 +47,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     frame = load_estm(args.data)
     x = sparse_features(frame).astype(np.float32)
+    tabpfn_x = tabpfn_slot_features(frame)
     y = frame.ZT.to_numpy(dtype=np.float64)
     groups = frame.system.to_numpy(dtype=str)
     source = pd.read_csv(args.source, dtype={'doi': str}, low_memory=False).fillna({'doi': ''})
@@ -113,6 +114,9 @@ def main():
             else:
                 train_x=x[train]; train_y=y[train]; train_g=groups[train]
             test_x=x[test]
+            if key == 'TabPFN':
+                train_x = tabpfn_x.iloc[train]
+                test_x = tabpfn_x.iloc[test]
             with threadpool_limits(limits=args.threads), warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter('always')
                 if key=='SIMD_XGB_Starry':

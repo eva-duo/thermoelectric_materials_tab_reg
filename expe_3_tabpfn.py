@@ -26,7 +26,7 @@ from reproduce import load_estm, sparse_features
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dataset" / "estm.xlsx"
 SOURCE = ROOT / "results" / "expe_2_starry_prepared" / "starry_zt_clean.csv"
-WEIGHTS = ROOT / "models" / "tabpfn_3_5" / "tabpfn-v3.5-20260909.safetensors"
+WEIGHTS = ROOT / "models" / "tabpfn-v3-regressor-v3_default.ckpt"
 OUTPUT = ROOT / "results" / "expe_3_tabpfn"
 
 TASKS = [

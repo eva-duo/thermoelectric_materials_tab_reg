@@ -1,0 +1,25 @@
+{
+  "protocol": "original-compatible",
+  "sources": [
+    "/root/autodl-tmp/SIMD/results/expe_2_starry_paper_style/oof_predictions.csv",
+    "/root/autodl-tmp/SIMD/results/expe_2_tabpfn_context/original-compatible/oof_predictions.csv",
+    "/root/autodl-tmp/SIMD/results/expe_2_transfer_extended/original-compatible/oof_predictions.csv"
+  ],
+  "methods": [
+    "CatBoost",
+    "FCNNd Starry + ESTM merged",
+    "FCNNf Starry pretrain + ESTM finetune",
+    "LightGBM",
+    "Random Forest",
+    "SXGBd paper-code-style",
+    "TabPFN 10-slot + Starry KNN (source=1000)",
+    "TabPFN 10-slot + Starry KNN (source=2000)",
+    "TabPFN 10-slot + Starry KNN (source=4000)",
+    "TabPFN 10-slot + Starry random (source=1000)",
+    "TabPFN 10-slot + Starry random (source=2000)",
+    "TabPFN 10-slot + Starry random (source=4000)",
+    "TabPFN 10-slot ESTM only",
+    "XGB ESTM only",
+    "XGBd Starry merged"
+  ]
+}

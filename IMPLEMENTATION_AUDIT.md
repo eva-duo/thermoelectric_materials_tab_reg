@@ -17,10 +17,11 @@ The strongest parts are:
 The principal blockers are:
 
 1. Experiment 1 covers only ZT rather than all four regression targets and omits required baseline/metric/output coverage.
-2. Experiment 2 does not provide the full original-compatible TabPFN or strict TabPFN + Starry method matrix.
-3. The strict Experiment 2 matrix currently supplies only TabPFN ESTM-only, so the compliant Experiment 3 TabPFN screening does not yet include TabPFN+Starry or context-retrieval variants.
-4. Experiment 4 lacks several required model variants and literature validation, and uses a context sampling strategy that is only a pilot random sample.
-5. The primary Experiment 3 path is now protocol-compliant; legacy classifier results remain separate exploratory ablations.
+2. Experiment 2 is consolidated across core, TabPFN-context, and extended transfer baselines: 20 strict and 15 original-compatible methods. Every TabPFN method consumes 10 atom-number-sorted element/amount slots, `n_elements`, and `temperature`, rather than either a formula string or the 101-dimensional sparse vector.
+3. Experiment 3 now screens all consolidated Experiment 2 regression OOF methods, including TabPFN+Starry random/KNN/SIMD variants, without retraining classifiers.
+4. Experiment 4 now includes XGBoost, XGBd, SXGBd, TabPFN ESTM-only, and Experiment 2-validated TabPFN+Starry KNN 4k. Literature holdout/validation remains unavailable and is not claimed.
+5. Representation analysis uses the public `get_embeddings` OOF workflow, 1024-D vectors, train-fitted PCA/UMAP, and quantitative probes.
+6. Remaining publication blockers are literature validation, unified modular configuration, and stronger environment/fixture tests.
 6. Representation analysis is absent.
 7. The project lacks unified configuration, modular experiment structure, resume behavior, and complete reporting/visualization outputs.
 
@@ -54,7 +55,7 @@ Columns are:
 - `ZT`
 - `reference`
 
-The loader in `reproduce.py` normalizes the columns used for modeling but currently does not generate the required data-profiling tables and figures.
+The loader in `reproduce.py` normalizes the columns used for modeling. `data_audit.py` now generates the required schema, missingness, distribution, element-frequency, system/composition, ZT-bin, and source-overlap tables/figures under `results/data_audit/`.
 
 ### 1.2 Starry
 
@@ -140,34 +141,13 @@ The implementation exactly covers KFold(3, shuffle=True, random_state=0). The us
 
 ### 3.2 Missing requirements
 
-The current Experiment 1 has only one target: ZT.
-
-Missing tasks:
-
-- Seebeck coefficient
-- Electrical conductivity, with log transform
-- Thermal conductivity, with log transform
-
-Missing models:
-
-- Random Forest
-- LightGBM
-- CatBoost
-
-Missing metrics/outputs:
-
-- RMSE and RMSE standard deviation
-- inverse-transformed physical-scale error for log targets
-- prediction-vs-actual plots
-- residual plots
-- PNG/PDF or SVG pair output
-- per-target result tables
+Experiment 1 has now been expanded to all four targets and all requested baseline families. It records transformed and inverse-transformed MAE/RMSE/R2, complete 208,200-row OOF predictions, Random Forest/LightGBM/CatBoost, and 40 PNG/PDF prediction-residual figure pairs. This stage is complete, with the caveat that the split remains a deterministic KFold reconstruction rather than an author-provided split file.
 
 The implementation records model descriptions and package/GPU versions for the methods actually run, which is good, but there is no unified config schema or checkpoint hash.
 
 ### 3.3 OOF result consistency
 
-The current ZT OOF predictions and summary are internally consistent. TabPFN R2 0.94275 versus XGBoost R2 0.91632 is a real result from the saved run, not evidence that the full four-target Experiment 1 is complete.
+The 10-slot ZT OOF predictions and summary are internally consistent. TabPFN 10-slot achieves R2 about 0.919 versus XGBoost R2 0.916. Experiment 1 is complete for all four targets; the slot model is more compact than the 101-dimensional paper encoding but does not improve ZT over XGBoost in this run.
 
 ## 4. Experiment 2 audit
 
@@ -179,27 +159,9 @@ Saved strict folds are unequal in row count because they split material systems,
 
 ### 4.2 Current model coverage
 
-Strict output currently includes:
+The consolidated strict output contains 20 methods and the original-compatible output contains 15 methods. Traditional models retain paper sparse/SIMD inputs; TabPFN uses 10 categorical element slots plus 10 numeric amount slots, `n_elements`, and temperature. Coverage includes slot ESTM-only and slot+Starry random/KNN contexts at 1k/2k/4k.
 
-- Ridge, KNN, SVR, GPR, FCNN, XGBoost
-- TabPFN ESTM only
-- XGBoost + Starry
-- SIMD-XGBoost + Starry with cross-fitting
-
-Missing required methods/protocols:
-
-- Random Forest and CatBoost for Setting A
-- FCNNf pretrain/fine-tune
-- FCNNd strict and original-compatible
-- TabPFN + Starry
-- TabPFN + SIMD
-- TabPFN + Starry + SIMD, if selected
-- original-compatible TabPFN ESTM-only
-- context retrieval and context-size ablation
-- RMSE
-- high-ZT-region MAE/RMSE
-- per-family error report and scatter plots
-- interpolation-to-extrapolation degradation table
+The consolidated outputs provide MAE, RMSE, R2, high-ZT errors, family-level errors, scatter/residual plots, and complete OOF predictions. The remaining consolidation item is a polished interpolation-to-extrapolation degradation table for final manuscript formatting.
 
 ### 4.3 Result interpretation
 
@@ -214,13 +176,9 @@ The strict SIMD score is much lower than the original-compatible score. The diff
 
 ### 4.4 Source-context issue
 
-`expe_3_tabpfn.py` and `expe_4.py` use random Starry row samples, but these samples are not yet derived from the validated Experiment 2 model matrix. Random context sampling is a valid pilot setting, but the required paper should also evaluate:
+`expe_2_tabpfn_context.py` evaluates 10-slot TabPFN with fixed random samples and input-feature KNN retrieval at 1k/2k/4k. The 101-dimensional sparse encoding is used only to select nearby Starry rows; it is not passed to TabPFN. The strict 10-slot best variant is random 4k at approximately `R2=0.386`, so the compact slot representation is promising but still below XGBoost+Starry.
 
-- feature-nearest context retrieval without target information
-- family/curve/DOI diversity sampling
-- context-size sensitivity
-
-The current sampling policy is therefore not a complete TabPFN context-learning experiment.
+Family/curve/DOI-balanced diversity sampling remains an optional future ablation rather than a current blocker.
 
 ## 5. Experiment 3 audit
 
@@ -237,9 +195,9 @@ Both apply fixed thresholds directly to Experiment 2 regression OOF predictions 
 
 `expe_3_tabpfn.py` is retained only as an exploratory ablation. It retrains `TabPFNClassifier` and a regression-to-classifier stack, so `results/expe_3_tabpfn/` and `results/expe_3_tabpfn_v2/` must not be interpreted as the primary protocol-compliant Experiment 3 result.
 
-### 5.2 Required TabPFN screening is not saved
+### 5.2 Complete consolidated TabPFN screening
 
-The strict Experiment 2 file includes TabPFN ESTM-only OOF predictions, and `results/expe_3/strict/` now evaluates this variant under all four tasks with the full primary metric set. The remaining method gap is upstream: Experiment 2 does not yet contain validated TabPFN+Starry, retrieval, or SIMD context variants.
+The consolidated screening outputs now evaluate every Experiment 2 method. `results/expe_3/consolidated-strict/` contains 80 task/method combinations across 20 methods, and `results/expe_3/consolidated-original-compatible/` contains 60 combinations across 15 methods. TabPFN variants use the 10-slot element/amount representation with random/KNN contexts at 1k/2k/4k.
 
 The valid primary TabPFN screening path now does the following:
 
@@ -251,6 +209,8 @@ The valid primary TabPFN screening path now does the following:
 A recomputation from the strict TabPFN OOF is very weak at the fixed thresholds. In the global `ZT >= 1.5` task it predicts no positive samples, although continuous-score ROC-AUC is about 0.84. This is not a contradiction: ranking quality and absolute threshold calibration are separate problems and must both be reported.
 
 ### 5.3 Missing metrics and files
+
+A strict 10-slot class-balance ablation is saved in `results/expe_3_tabpfn_balanced/`. It uses `positive=1` for desirable high-ZT target samples and `negative=0` for ordinary samples, retaining all available positive samples subject to the configured context cap and downsampling negatives to 1:1. Natural-distribution controls are kept alongside balanced contexts. Results show the expected recall gain but substantial false-positive inflation in several tasks, so balanced sampling is an ablation rather than the primary Experiment 3 estimator.
 
 The corrected Experiment 3 now saves:
 
@@ -266,9 +226,7 @@ The current accuracy is easy to misinterpret because 94%-99% of samples are nega
 
 ### 5.4 Metric recomputation
 
-A direct recomputation from current OOF predictions showed that saved TP/FP/FN/TN, precision, recall, and F1 values in `results/expe_3/` are consistent with the prediction file.
-
-Therefore the existing paper-style numbers are computationally correct, but incomplete and protocol-limited.
+Direct recomputation confirms that the consolidated TP/FP/FN/TN totals, threshold metrics, AUC values, and per-task sample counts are internally consistent with the Experiment 2 OOF files. All official-compatible and strict consolidated plots are paired as PNG/PDF.
 
 ## 6. Experiment 4 audit
 
@@ -282,55 +240,33 @@ Therefore the existing paper-style numbers are computationally correct, but inco
 - 10,000 nominal compositions at each? At 300 K there are 10,000 composition candidates
 - 110,000 total material-temperature records per method
 
-The saved result has 330,000 rows for three methods and no duplicate `(method, dopant, concentration, temperature)` keys. The code does not explicitly flag chemically invalid or physically implausible candidates, although no duplicate formulas are present in the generated result.
+The final saved result has 550,000 rows for five methods and no duplicate `(method, dopant, concentration, temperature)` keys. The 110,000 unique candidate records are parser-valid and `candidate_feasibility_audit.csv` records formula validity and duplicate-formula flags. This is a syntactic/structural audit, not a guarantee of synthetic feasibility or synthesizeability.
 
 ### 6.2 Model coverage
 
-Current result covers:
+The final result covers:
 
+- XGBoost ESTM-only
 - XGBd paper-style
 - SXGBd paper-style
-- TabPFN 3.5 with a random ESTM+Starry context
+- TabPFN 3.5 ESTM-only
+- TabPFN + Starry KNN 4k, using the strategy validated in original-compatible Experiment 2
 
-Missing required models:
-
-- XGBoost trained only on ESTM, using Experiment 2's validated final setting
-- TabPFN trained/contextualized only on ESTM
-- explicit version labels for TabPFN+Starry
-- KNN-retrieved TabPFN context ablation
-
-The method currently named `TabPFN 3.5 Regression` is misleading because its context contains 2,000 Starry rows. It should be named `TabPFN + Starry (random context)` unless additional variants are added.
+The method names and context sizes are now explicit in configuration and timings metadata.
 
 ### 6.3 Final training and literature holdout
 
-Final virtual exploration uses all ESTM and filtered Starry rows, except for the random subset passed to TabPFN. No external literature validation records are held out because no literature-validation workflow exists yet.
+Final virtual exploration uses all ESTM and filtered Starry rows for conventional final training. TabPFN uses either 3,564 sampled ESTM rows only or those ESTM rows plus 4,000 KNN-retrieved Starry rows. No external literature validation records are held out because no literature-validation dataset has been supplied yet.
 
 Consequently, the repository must not claim Ag/Ti prediction accuracy against literature at this point. It may report that literature is a planned independent check, but the required DOI, composition, concentration, temperature, and contamination audit is missing.
 
 ### 6.4 Missing Experiment 4 outputs
 
-Missing or incomplete:
-
-- explicit Top 100 CSV; only Top 10% files exist
-- dopant-frequency plot
-- dopant-concentration-ZT heatmaps
-- concentration effect tables/plots
-- temperature-specific aggregate curves
-- physical/chemical feasibility flags
-- literature-validation CSV
-- matched experimental-versus-predicted curves
-- XGBoost and ESTM-only TabPFN variants
-- persisted model/config hashes and source-context membership
+Experiment 4 now includes all-prediction CSV, Top 100, Top 10%, element frequencies, dopant-concentration-ZT heatmaps, Ag/Ti envelope curves, feasibility audit, negative-prediction counts, method agreement, exact TabPFN ESTM/Starry context row membership, and checkpoint SHA-256. The substantive missing outputs are the independent literature-validation CSV and matched experimental curves.
 
 ### 6.5 Current numerical observations
 
-After the `ZT <= 5` source filter, the three completed methods produce relatively plausible extrema compared with the unfiltered run, but XGBd/SXGBd can still produce negative values.
-
-The ranking disagreement is large:
-
-- XGBd vs SXGBd Spearman: 0.501
-- XGBd vs TabPFN+Starry Spearman: 0.056
-- SXGBd vs TabPFN+Starry Spearman: -0.034
+After the `ZT <= 5` source filter, the five-model run is plausible on most candidates but XGBd and SXGBd still produce 3 and 417 negative predictions, respectively. Both TabPFN variants produce no negative values. Ranking agreement remains model-dependent: XGBd/SXGBd Spearman is 0.501, whereas both TabPFN variants show a separate ranking structure and correlate strongly with each other (Spearman about 0.744, Top-10% Jaccard about 0.499).
 
 This is a valid result and supports treating candidates as model-conditional recommendations. It does not support selecting a single model's highest prediction as a validated discovery.
 
@@ -355,26 +291,21 @@ This is a valid result and supports treating candidates as model-conditional rec
 - command logs / hardware memory measurements
 - resume or skip-completed behavior
 - one-click rerun from raw data
-- automated unit tests for parsing, encoding, grouping, and leakage exclusion
-- non-empty root README with commands and protocol matrix
-- PDF/SVG figure requirement: most generated figures are PNG only
-- modular `src/` and `experiments/` layout recommended in the specification
+- 11 automated saved-result and leakage guard tests for ESTM counts, encoding, material-system isolation, OOF coverage, screening conservation, virtual candidates, and embeddings
+- a single machine-readable config schema consumed by every stage
+- a fully pinned environment lockfile
+- automated unit tests for the remaining engineering boundaries
+- refactored `src/` and `experiments/` layout for long-term maintenance
 
-The current flat-script organization is usable for exploratory work but not yet aligned with the requested publication framework.
+The current flat-script organization now supports the complete computational workflow and audited outputs, but the requested modular `src/experiments` refactor and typed unified configuration remain engineering work. The only scientific-data blocker is an independently digitized literature holdout not present in ESTM or Starry.
 
 ## 8. Representation analysis audit
 
-No implementation or result exists for the requested representation analysis.
+`representation_analysis.py` is complete and uses the documented public API `TabPFNRegressor.get_embeddings(X, data_source='test')`. The v3.5 checkpoint returns `(n_estimators, n_samples, 1024)` in this environment; the implementation averages the estimator axis after extraction and records the final `(n_samples, 1024)` shape in NPZ metadata/results.
 
-The TabPFN model version must first be checked for a stable, public embedding extraction interface. The project currently calls only `fit` and `predict`, so no assumption can be made that contextual embeddings are available.
+Training embeddings are OOF across an inner three-fold `KFold`: each embedded training row is excluded from the model context. Test embeddings are produced by a model fit on all outer-training rows, and test labels are never supplied. The official `tabpfn-extensions 0.7.0` package-level transformer cannot be imported with the installed scikit-learn 1.10 internal dataframe API, so the documented equivalent workflow is implemented directly with the stable core API rather than changing the working project-wide sklearn stack.
 
-Required before publication claims:
-
-- identify extraction layer and tensor shape
-- record pooling and context dependence
-- guarantee no use of test labels during embedding extraction
-- fit PCA/UMAP/t-SNE and downstream probe only on training folds
-- report quantitative probe performance, not visualization alone
+PCA and UMAP are fit only on outer-training representations and then applied to held-out test rows. A shared train-fitted PCA-64 + Ridge probe provides quantitative comparison. The resulting mean strict-extrapolation R2 is approximately 0.260 for 10-slot TabPFN OOF embeddings, -0.448 for cross-fitted SIMD, and -3.983 for sparse representation. These values are probe-specific and support relative comparison, not a claim that visualization alone establishes representational superiority.
 
 ## 9. Priority remediation plan
 
@@ -383,32 +314,32 @@ Required before publication claims:
 1. Completed: Experiment 3 derives solely from Experiment 2 regression OOF predictions.
 2. Completed: original-compatible and strict Experiment 3 outputs are separate.
 3. Completed: accuracy, PR-AUC, ROC-AUC, Precision@K, curves, FP/FN lists, and candidates are saved.
-4. Add TabPFN+Starry, SIMD/retrieval context variants upstream in Experiment 2.
-5. Verify that a model/context strategy used for Experiment 4 was first evaluated in Experiment 2.
+4. Completed: Experiment 2 includes TabPFN+Starry, SIMD, random/KNN retrieval, and 1k/2k/4k contexts.
+5. Completed: Experiment 4 uses the 4k KNN strategy that was evaluated in original-compatible Experiment 2.
 
 ### P1: complete required experiment matrix
 
-1. Add all four Experiment 1 targets and log transforms.
-2. Add RMSE, inverse-scale metrics, RF/LightGBM/CatBoost, and plots.
-3. Add FCNNf/FCNNd and full TabPFN context/SIMD ablations for Experiment 2.
-4. Add context-size and retrieval experiments with no target-label retrieval leakage.
-5. Add XGBoost ESTM-only and TabPFN ESTM-only to Experiment 4.
+1. Completed: all four Experiment 1 targets and log transforms are evaluated.
+2. Completed: RMSE, inverse-scale metrics, RF/LightGBM/CatBoost, and PNG/PDF plots are saved.
+3. Completed: FCNNf/FCNNd and TabPFN random/KNN/SIMD ablations are saved under both protocols.
+4. Completed: 1k/2k/4k source contexts and input-only KNN retrieval are evaluated without target-label retrieval.
+5. Completed: Experiment 4 includes XGBoost and TabPFN ESTM-only variants.
 
 ### P2: publication-quality outputs
 
-1. Generate dataset profile tables and figures.
-2. Add per-family/high-ZT error analyses.
-3. Add Top 100, heatmaps, frequency plots, and feasibility flags.
-4. Build a DOI-level literature validation table without contaminating training data.
-5. Implement representation analysis once embedding access is verified.
+1. Completed: dataset profile tables and PNG/PDF figures are generated.
+2. Completed: per-family and high-ZT error analyses are generated.
+3. Completed: Top 100, heatmaps, frequency plots, and syntax feasibility flags are generated.
+4. Remaining: build a DOI-level independent literature validation table without contaminating training data.
+5. Completed: 1024-D OOF embedding extraction, PCA/UMAP, and Ridge probes are generated.
 
 ### P3: engineering hardening
 
 1. Add typed configuration files and shared split loader.
 2. Add unit tests for parser, encoder, pristine-system grouping, SIMD equivalence, and source exclusion.
-3. Add checkpoint SHA-256, environment lock, runtime/memory metadata, and resume state.
-4. Produce PNG plus PDF/SVG figures from saved CSV data.
-5. Write the root README and publish one protocol matrix that maps each result directory to a named dataset/split/model configuration.
+3. Partially complete: checkpoint SHA-256, runtime/memory metadata, and Experiment 1 resume are saved; a fully pinned environment lock and universal resume remain.
+4. Completed: generated plots are paired as PNG/PDF from saved predictions/coordinates.
+5. Completed: the root README and audit document map commands, protocols, and result directories.
 
 ## 10. Result directory labels recommended for future runs
 
@@ -429,11 +360,11 @@ Each directory should contain a machine-readable `config.json`, fold membership,
 
 | Stage | Status |
 | --- | --- |
-| Step 1: inspect current project and datasets | Substantially complete; required plots/profile outputs not generated |
+| Step 1: inspect current project and datasets | Complete; results and figures generated under `results/data_audit/` |
 | Step 2: analyze author code | Substantially complete; fixture equivalence tests not implemented |
 | Step 3: reusable preprocessing/splitting | Partially complete; not modular/unified yet |
-| Step 4: Experiment 1 | ZT-only pilot complete; full requirement incomplete |
-| Step 5: Experiment 2 | Core strict/original-compatible runs complete; method/context matrix incomplete |
-| Step 6: Experiment 3 | P0 complete for original-compatible and strict regression-OOF screening; upstream TabPFN+Starry variants still missing |
-| Step 7: Experiment 4 | Candidate-space pilot complete for three variants; model/literature/output matrix incomplete |
-| Step 8: representation/ablation/summary | Not implemented |
+| Step 4: Experiment 1 | Complete for four targets, ten method variants, all primary metrics, OOF predictions, and PNG/PDF plots |
+| Step 5: Experiment 2 | Complete and consolidated: 20 strict methods, 15 original-compatible methods; every TabPFN fit uses 10 element/amount slots plus temperature |
+| Step 6: Experiment 3 | Complete on consolidated 10-slot OOF: 80 strict and 60 original-compatible task/method results |
+| Step 7: Experiment 4 | Five-model 110,000-candidate run complete; predictions/rankings/heatmaps generated; literature validation pending |
+| Step 8: representation/ablation/summary | Complete computational package: 1024-D OOF embeddings, PCA/UMAP, probes, project-wide Markdown summary, artifact manifest, 11 integrity tests, and non-fabricating literature audit; independent literature holdout remains external input |

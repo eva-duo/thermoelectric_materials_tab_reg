@@ -15,7 +15,13 @@
     "electrical_conductivity(S/m)",
     "thermal_conductivity(W/mK)"
   ],
-  "features": "100 elemental stoichiometric amounts plus temperature",
+  "features": "Traditional models: 100 elemental stoichiometric amounts plus temperature; TabPFN: ten element/amount categorical-numeric slots plus n_elements and temperature",
+  "tabpfn_input_schema": {
+    "representation": "10-slot",
+    "element": "string",
+    "amount": "float",
+    "temperature": "float"
+  },
   "n_features": 101,
   "folds": 3,
   "seed": 0,

@@ -8,42 +8,42 @@
   },
   {
     "target": "seebeck_coefficient(\u03bcV/K)",
-    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "method": "TabPFN 10-slot 3.5 Regression (4-member ensemble)",
     "fold": 0,
     "category": "DeprecationWarning",
     "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
   },
   {
     "target": "seebeck_coefficient(\u03bcV/K)",
-    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "method": "TabPFN 10-slot 3.5 Regression (4-member ensemble)",
     "fold": 0,
     "category": "DeprecationWarning",
     "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
   },
   {
     "target": "seebeck_coefficient(\u03bcV/K)",
-    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "method": "TabPFN 10-slot 3.5 Regression (4-member ensemble)",
     "fold": 0,
     "category": "DeprecationWarning",
     "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
   },
   {
     "target": "seebeck_coefficient(\u03bcV/K)",
-    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "method": "TabPFN 10-slot 3.5 Regression (4-member ensemble)",
     "fold": 0,
     "category": "DeprecationWarning",
     "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
   },
   {
     "target": "seebeck_coefficient(\u03bcV/K)",
-    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "method": "TabPFN 10-slot 3.5 Regression (4-member ensemble)",
     "fold": 0,
     "category": "DeprecationWarning",
     "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
   },
   {
     "target": "seebeck_coefficient(\u03bcV/K)",
-    "method": "TabPFN 3.5 Regression (4-member ensemble)",
+    "method": "TabPFN 10-slot 3.5 Regression (4-member ensemble)",
     "fold": 0,
     "category": "DeprecationWarning",
     "message": "Importing from 'tabpfn.model.loading' is deprecated and will be removed in a future release; import from 'tabpfn.model_loading' instead."
