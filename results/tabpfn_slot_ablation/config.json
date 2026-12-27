@@ -1,0 +1,22 @@
+{
+  "checkpoint": "/root/autodl-tmp/SIMD/models/tabpfn-v3-regressor-v3_default.ckpt",
+  "representations": {
+    "10-slot": [
+      10,
+      false
+    ],
+    "6-slot": [
+      6,
+      false
+    ],
+    "6-slot-fraction": [
+      6,
+      true
+    ]
+  },
+  "categorical_handling": "explicit categorical_features_indices for every element_i column",
+  "strict_extrapolation_source": "random selection from strict overlap-filtered Starry pool",
+  "source_limit": 4000,
+  "quick": false,
+  "seed": 0
+}

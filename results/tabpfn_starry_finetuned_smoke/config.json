@@ -1,0 +1,21 @@
+{
+  "data": "/root/autodl-tmp/SIMD/dataset/pre_encoding/estm_pre_encoding.csv",
+  "source": "/root/autodl-tmp/SIMD/dataset/pre_encoding/starry_pre_encoding.csv",
+  "weights": "/root/autodl-tmp/SIMD/models/tabpfn-v3-regressor-v3_default.ckpt",
+  "representation": "10-slot",
+  "pretraining_source": "Starry random sample used for weight fine-tuning",
+  "inference_context": "ESTM training fold only",
+  "source_rows_after_max_zt": 283500,
+  "source_max_zt": 2.0,
+  "source_limit": 1000,
+  "source_finetune_train": 800,
+  "source_finetune_validation": 200,
+  "validation_ratio": 0.2,
+  "epochs": 1,
+  "context_size": 800,
+  "learning_rate": 1e-05,
+  "n_estimators": 1,
+  "folds": 3,
+  "seed": 0,
+  "leakage_control": "No ESTM test rows are used for fine-tuning or inference context"
+}

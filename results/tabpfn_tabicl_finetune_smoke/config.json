@@ -1,0 +1,14 @@
+{
+  "task": "Starry 70/30 fine-tuning followed by ESTM in-context family-holdout evaluation",
+  "representation": "10-slot with NaN missing elements",
+  "starry_filter": "none",
+  "starry_rows": 1000,
+  "starry_train_rows": 700,
+  "starry_validation_rows": 300,
+  "validation_ratio": 0.3,
+  "epochs": 1,
+  "n_estimators": 1,
+  "learning_rate": 1e-05,
+  "estm_inference": "fresh ESTM training-fold context per fold; Starry rows removed from inference context",
+  "seed": 0
+}

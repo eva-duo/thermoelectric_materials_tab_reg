@@ -1,0 +1,6 @@
+{
+  "checkpoint": "/root/autodl-tmp/SIMD/models/tabpfn-v3-regressor-v3_default.ckpt",
+  "representation": "6-slot-fraction",
+  "split": "strict material-system holdout",
+  "n_estimators": 4
+}

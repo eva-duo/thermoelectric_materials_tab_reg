@@ -1,0 +1,19 @@
+{
+  "task": "Paper-compatible Starry 70/30 TabICL fine-tuning followed by ESTM ICL extrapolation",
+  "representation": "10-slot: element/amount pairs, n_elements, temperature; NaN missing elements",
+  "starry_filter": "none; family/composition/DOI overlap intentionally allowed",
+  "source_rows": 284532,
+  "validation_ratio": 0.3,
+  "epochs_max": 30,
+  "early_stopping": true,
+  "patience": 8,
+  "eval_metric": "mse",
+  "learning_rate": 1e-05,
+  "n_estimators": 1,
+  "inference_estimators": 8,
+  "max_data_size": 10000,
+  "folds": 3,
+  "seed": 0,
+  "inference_context": "ESTM training fold only; fine-tuned Starry rows are not in ICL context",
+  "source_overlap": "Allowed to match paper-compatible XGBd protocol"
+}

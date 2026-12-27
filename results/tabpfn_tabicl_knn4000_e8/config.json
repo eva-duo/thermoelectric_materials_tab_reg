@@ -1,0 +1,15 @@
+{
+  "task": "Zero-weight-update TabPFN vs TabICLv2 full Starry+ESTM in-context learning",
+  "representation": "10-slot, categorical element columns, NaN missing elements",
+  "starry_rows": 4000,
+  "starry_filter": "none",
+  "selection": "knn",
+  "source_limit": 4000,
+  "n_estimators": 8,
+  "tabpfn_weight_updates": 0,
+  "tabicl_weight_updates": 0,
+  "tabpfn_weights": "/root/autodl-tmp/SIMD/models/tabpfn_3_5/tabpfn-v3.5-20260909.safetensors",
+  "tabicl_weights": "/root/autodl-tmp/SIMD/models/tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+  "folds": 3,
+  "seed": 0
+}
